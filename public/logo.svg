@@ -1,0 +1,20 @@
+<svg width="200" height="60" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Logo Icon -->
+  <rect x="10" y="10" width="40" height="40" rx="8" fill="#E5E7EB"/>
+  <g transform="translate(20, 20)">
+    <!-- First chevron -->
+    <path d="M5 5L15 10L5 15V5Z" fill="#9CA3AF"/>
+    <!-- Second chevron -->
+    <path d="M15 5L25 10L15 15V5Z" fill="#9CA3AF"/>
+  </g>
+  
+  <!-- Company Name -->
+  <text x="65" y="30" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1E40AF">
+    THINKFWD
+  </text>
+  
+  <!-- Consulting Services -->
+  <text x="65" y="45" font-family="Arial, sans-serif" font-size="12" font-weight="normal" fill="#6B7280">
+    CONSULTING SERVICES
+  </text>
+</svg>

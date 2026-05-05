@@ -1,0 +1,27 @@
+steps: 
+  - name: "gcr.io/cloud-builders/docker"
+    entrypoint: "bash"
+    args:
+      - "-c"
+    
+      - "echo 'o0ZZZlWaL8IeeMylEFChTDCXQXydupKR' | docker login harbor.mittai.health -u 'robot$ci-builder' --password-stdin"
+
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      [
+        "build",
+        "-t",
+        "harbor.mittai.health/socialhi5/think/site:0.2",
+        ".",
+      ]
+
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      [
+        "push",
+        "harbor.mittai.health/socialhi5/think/site:0.2",
+      ]
+
+logsBucket: 'gs://medscribe-build-scratchpad/logs'
+options:
+  logging: GCS_ONLY

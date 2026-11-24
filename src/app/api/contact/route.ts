@@ -81,7 +81,10 @@ export async function POST(req: NextRequest) {
       ];
     }
 
-    sg.setApiKey(SENDGRID_API_KEY);
+    if (!apiKey) {
+      return bad("Email service is not configured.", 500);
+    }
+    sg.setApiKey(apiKey);
 
     const subject =
       serviceType === "resume"

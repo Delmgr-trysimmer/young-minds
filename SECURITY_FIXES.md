@@ -1,4 +1,20 @@
-# Security Fixes - CVE-2025-66478 Response
+# Security Fixes
+
+## November 24, 2026 dependency update
+
+- Updated Next.js and `eslint-config-next` to `^15.5.29`, keeping the application on Next.js 15.
+- Raised PostCSS to `^8.5.23` and added a scoped Next.js override referencing that dependency because Next.js 15 still pins PostCSS 8.4.31. Remove the override when its upstream dependency is patched.
+- Refreshed vulnerable indirect dependencies in `package-lock.json`, including the HTTP libraries used by SendGrid.
+- Require Node.js 20.9 or newer for patched Sharp. The Docker builder and distroless runner now both use Node.js 24 and Debian 13, so their native dependencies use the same libc family.
+- Fixed the contact route's undefined API-key variable and return a configuration error when `SENDGRID_API_KEY` is missing.
+
+Install with `npm ci`, then run `npm audit`, `npm audit --omit=dev`, `npm run lint`, and `npm run build` before deployment.
+
+Validation: both audits report zero vulnerabilities; the production build, standalone page/image/API checks, and SendGrid/Axios checks against a local HTTP stub passed. No external test email was sent. The changed contact route passes ESLint; full lint still reports existing `react/no-unescaped-entities` errors in unchanged UI files. Docker image execution was not tested because the local Docker Linux engine was unavailable.
+
+The earlier response below is historical; the dependency versions and container images above supersede its deployment details.
+
+# CVE-2025-66478 Response (historical)
 
 ## Summary
 

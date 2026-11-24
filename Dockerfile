@@ -1,5 +1,5 @@
 # Stage 1: Builder
-FROM node:18-alpine AS builder
+FROM node:24-trixie-slim AS builder
 WORKDIR /app
 
 # Copy package files
@@ -19,7 +19,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
 # Stage 2: Runner (Distroless)
-FROM gcr.io/distroless/nodejs18-debian11:nonroot AS runner
+FROM gcr.io/distroless/nodejs24-debian13:nonroot AS runner
 WORKDIR /app
 
 # Set production environment variables
